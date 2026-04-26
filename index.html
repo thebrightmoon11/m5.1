@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เคมี ม.5 เทอม 1 · สมดุล · อัตราปฏิกิริยา · แก๊ส</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2230;--surface:#21262d;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#e6edf3;--text2:#8b949e;--text3:#6e7681;
+  --accent:#d2a8ff;--accent2:#e2c5ff;
+  --blue:#58a6ff;--green:#3fb950;--red:#f85149;
+  --purple:#bc8cff;--teal:#3fb9e0;--orange:#ff9500;
+  --amber:#e8a838;--pink:#f778ba;--lime:#a8f7a2;--cyan:#56d4ff;
+  --mono:'JetBrains Mono',monospace;
+  --thai:'Sarabun',sans-serif;
+  --serif:'Noto Serif Thai',serif;
+  --r:10px;--r-sm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--thai);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;gap:1rem}
+.nav-logo{font-size:13px;font-weight:500;color:var(--accent);letter-spacing:0.04em;white-space:nowrap;font-family:var(--mono)}
+.nav-links{display:flex;gap:0.1rem;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:12px;color:var(--text2);text-decoration:none;padding:5px 10px;border-radius:6px;white-space:nowrap;transition:all .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.page{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem}
+.hero{padding:4rem 0 3rem;border-bottom:1px solid var(--border);margin-bottom:3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:500px;height:500px;background:radial-gradient(circle,rgba(210,168,255,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(210,168,255,0.1);border:1px solid rgba(210,168,255,0.25);color:var(--accent);font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:1.2rem;font-family:var(--mono);letter-spacing:0.04em}
+.hero h1{font-family:var(--serif);font-size:clamp(26px,5vw,46px);font-weight:600;color:var(--text);line-height:1.2;margin-bottom:0.5rem}
+.hero-en{font-family:var(--mono);font-size:clamp(12px,2vw,15px);color:var(--text3);margin-bottom:1.2rem;letter-spacing:0.04em}
+.hero-desc{font-size:15px;color:var(--text2);max-width:640px;line-height:1.8}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem}
+.chip{font-size:12px;color:var(--text2);background:var(--surface);border:1px solid var(--border);padding:4px 12px;border-radius:20px}
+.chapter-div{display:flex;align-items:center;gap:1rem;margin:3rem 0 2rem;padding:1rem 1.5rem;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r)}
+.chapter-icon{font-size:26px;line-height:1}
+.chapter-title{font-size:18px;font-weight:500;color:var(--text);font-family:var(--serif)}
+.chapter-sub{font-size:13px;color:var(--text3);font-family:var(--mono)}
+section{margin-bottom:3.5rem}
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--accent);background:rgba(210,168,255,0.08);border:1px solid rgba(210,168,255,0.2);padding:2px 8px;border-radius:4px}
+.sec-title{font-size:20px;font-weight:500;color:var(--text)}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem}
+.ca{border-top:2px solid var(--accent)}.cb{border-top:2px solid var(--blue)}.cg{border-top:2px solid var(--green)}.ct{border-top:2px solid var(--teal)}.cp{border-top:2px solid var(--purple)}.cr{border-top:2px solid var(--red)}.co{border-top:2px solid var(--orange)}.cam{border-top:2px solid var(--amber)}.cpk{border-top:2px solid var(--pink)}.cl{border-top:2px solid var(--lime)}.ccy{border-top:2px solid var(--cyan)}
+.card-label{font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);font-family:var(--mono);margin-bottom:0.6rem}
+.card-body{font-size:14px;color:var(--text2);line-height:1.75}
+.eq-block{background:var(--bg3);border:1px solid var(--border2);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:0.65rem 1rem;margin:0.45rem 0;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--text);letter-spacing:0.02em}
+.eq-block.b{border-left-color:var(--blue)}.eq-block.g{border-left-color:var(--green)}.eq-block.p{border-left-color:var(--purple)}.eq-block.r{border-left-color:var(--red)}.eq-block.o{border-left-color:var(--orange)}.eq-block.t{border-left-color:var(--teal)}.eq-block.am{border-left-color:var(--amber)}.eq-block.pk{border-left-color:var(--pink)}.eq-block.cy{border-left-color:var(--cyan)}.eq-block.l{border-left-color:var(--lime)}
+.eq-sub{font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:2px;margin-bottom:0.3rem}
+.rxn{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--text2);margin:0.4rem 0;background:var(--bg3);border-radius:var(--r-sm);padding:0.55rem 0.9rem;border:1px solid var(--border)}
+.rxn-arrow{color:var(--accent);font-size:16px;flex-shrink:0}
+.rxn .r1{color:var(--blue)}.rxn .r2{color:var(--purple)}.rxn .prod{color:var(--amber)}.rxn .cond{font-size:11px;color:var(--text3);background:var(--surface);padding:1px 6px;border-radius:3px}
+.badge{display:inline-flex;align-items:center;font-size:12px;padding:2px 9px;border-radius:12px;font-weight:500;margin:2px}
+.ba{background:rgba(210,168,255,0.1);color:var(--accent);border:1px solid rgba(210,168,255,0.2)}
+.bb{background:rgba(88,166,255,0.1);color:var(--blue);border:1px solid rgba(88,166,255,0.2)}
+.bg{background:rgba(63,185,80,0.1);color:var(--green);border:1px solid rgba(63,185,80,0.2)}
+.bt{background:rgba(63,185,224,0.1);color:var(--teal);border:1px solid rgba(63,185,224,0.2)}
+.bp{background:rgba(188,140,255,0.1);color:var(--purple);border:1px solid rgba(188,140,255,0.2)}
+.br{background:rgba(248,81,73,0.1);color:var(--red);border:1px solid rgba(248,81,73,0.2)}
+.bo{background:rgba(255,149,0,0.1);color:var(--orange);border:1px solid rgba(255,149,0,0.2)}
+.bam{background:rgba(232,168,56,0.1);color:var(--amber);border:1px solid rgba(232,168,56,0.2)}
+.bpk{background:rgba(247,120,186,0.1);color:var(--pink);border:1px solid rgba(247,120,186,0.2)}
+hr.div{border:none;border-top:1px solid var(--border);margin:0.9rem 0}
+.callout{background:rgba(210,168,255,0.05);border:1px solid rgba(210,168,255,0.18);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:0.75rem 1rem;font-size:14px;color:var(--text2);margin:0.75rem 0;line-height:1.7}
+.callout.g{background:rgba(63,185,80,0.05);border-color:rgba(63,185,80,0.18);border-left-color:var(--green)}
+.callout.r{background:rgba(248,81,73,0.05);border-color:rgba(248,81,73,0.18);border-left-color:var(--red)}
+.callout.am{background:rgba(232,168,56,0.05);border-color:rgba(232,168,56,0.18);border-left-color:var(--amber)}
+.callout.b{background:rgba(88,166,255,0.05);border-color:rgba(88,166,255,0.18);border-left-color:var(--blue)}
+.callout.t{background:rgba(63,185,224,0.05);border-color:rgba(63,185,224,0.18);border-left-color:var(--teal)}
+.callout.o{background:rgba(255,149,0,0.05);border-color:rgba(255,149,0,0.18);border-left-color:var(--orange)}
+.callout.p{background:rgba(188,140,255,0.05);border-color:rgba(188,140,255,0.18);border-left-color:var(--purple)}
+.table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:auto}
+.sum-table{width:100%;border-collapse:collapse;font-size:13px}
+.sum-table th{background:var(--bg3);color:var(--text3);font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;padding:9px 12px;font-family:var(--mono);text-align:left;border-bottom:2px solid var(--border2)}
+.sum-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;line-height:1.6}
+.sum-table tr:last-child td{border-bottom:none}
+.sum-table tr:hover td{background:var(--bg3)}
+.ei{font-family:var(--mono);font-size:13px;color:var(--accent2)}
+canvas{display:block;border-radius:var(--r-sm)}
+.ctrl-row{display:flex;align-items:center;gap:12px;font-size:13px;margin:6px 0}
+.ctrl-row label{min-width:120px;color:var(--text2)}
+.ctrl-row input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--surface);outline:none;cursor:pointer}
+.ctrl-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;transition:transform .1s}
+.ctrl-row input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.ctrl-row .val{min-width:60px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--accent2)}
+.problem{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1rem}
+.problem-head{padding:1rem 1.25rem;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;user-select:none;transition:background .2s}
+.problem-head:hover{background:var(--bg3)}
+.problem-num{font-family:var(--mono);font-size:11px;color:var(--accent);background:rgba(210,168,255,0.08);border:1px solid rgba(210,168,255,0.2);padding:2px 8px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.problem-q{font-size:14px;color:var(--text);line-height:1.65;flex:1}
+.toggle-icon{font-size:18px;color:var(--text3);flex-shrink:0;line-height:1}
+.problem-body{border-top:1px solid var(--border);padding:1.25rem;display:none}
+.problem-body.open{display:block}
+.step{display:flex;gap:12px;margin:8px 0;font-size:14px}
+.step-num{min-width:24px;height:24px;border-radius:50%;background:var(--accent);color:#000;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);margin-top:2px}
+.step-text{color:var(--text2);line-height:1.7}
+.answer-box{background:rgba(63,185,80,0.06);border:1px solid rgba(63,185,80,0.25);border-radius:var(--r-sm);padding:0.75rem 1rem;margin-top:1rem}
+.answer-label{font-size:11px;font-weight:500;color:var(--green);font-family:var(--mono);letter-spacing:0.05em;margin-bottom:4px}
+.answer-val{color:var(--text);font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.7}
+.given-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:0.7rem 1rem;margin-bottom:0.75rem;font-size:13px;color:var(--text2);font-family:var(--mono)}
+.ice-table{width:100%;border-collapse:collapse;font-size:13px;font-family:var(--mono)}
+.ice-table th{background:rgba(210,168,255,0.12);color:var(--accent);font-size:11px;font-weight:600;padding:8px 12px;text-align:center;border:1px solid var(--border2)}
+.ice-table td{padding:8px 12px;border:1px solid var(--border);color:var(--text2);text-align:center}
+.ice-table .row-label{text-align:left;color:var(--text);font-weight:500}
+.ice-table .initial{color:var(--blue)}.ice-table .change{color:var(--amber)}.ice-table .equil{color:var(--green)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface);border-radius:3px}
+footer{border-top:1px solid var(--border);padding:2rem 0;text-align:center;color:var(--text3);font-size:13px}
+@media(max-width:640px){.page{padding:0 1rem 3rem}.hero{padding:2.5rem 0 2rem}.hero h1{font-size:24px}.problem-q{font-size:13px}.ice-table{font-size:11px}.ice-table td,.ice-table th{padding:5px 7px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">เคมี ม.5 เทอม 1</div>
+    <div class="nav-links">
+      <a href="#rate">อัตราปฏิกิริยา</a>
+      <a href="#factors">ปัจจัย</a>
+      <a href="#activation">Energy</a>
+      <a href="#equilibrium">สมดุลเคมี</a>
+      <a href="#keq">K_eq</a>
+      <a href="#lechatelier">เลอชาเตอลิเอ</a>
+      <a href="#gas-props">แก๊ส</a>
+      <a href="#gas-laws">กฎแก๊ส</a>
+      <a href="#kinetic">ทฤษฎีจลน์</a>
+      <a href="#summary">สรุป</a>
+      <a href="#problems">โจทย์</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero reveal">
+  <div class="hero-badge">เคมี ม.5 · เทอม 1 · ครบทุกบท</div>
+  <h1>สมดุลเคมี · อัตราปฏิกิริยา<br>แก๊สและสมบัติของแก๊ส</h1>
+  <div class="hero-en">Chemical Equilibrium · Reaction Rates · Gases</div>
+  <p class="hero-desc">สรุปเนื้อหาเคมี ม.5 เทอม 1 ครบทุกหัวข้อ พร้อมสูตร กราฟอินเทอร์แอคทีฟ ตาราง ICE และโจทย์พร้อมเฉลยละเอียด</p>
+  <div class="hero-chips">
+    <span class="chip">อัตราการเกิดปฏิกิริยา</span>
+    <span class="chip">กฎอัตรา · Order of Reaction</span>
+    <span class="chip">พลังงานกระตุ้น (Ea)</span>
+    <span class="chip">สมดุลเคมี</span>
+    <span class="chip">ค่า Kc และ Kp</span>
+    <span class="chip">หลักเลอชาเตอลิเอ</span>
+    <span class="chip">กฎของบอยล์ ชาร์ล</span>
+    <span class="chip">แก๊สอุดมคติ PV=nRT</span>
+    <span class="chip">ทฤษฎีจลน์ของแก๊ส</span>
+  </div>
+</div>
+
+<!-- ============================= PART 1: REACTION RATES ============================= -->
+<div class="chapter-div reveal">
+  <div class="chapter-icon">⚡</div>
+  <div>
+    <div class="chapter-title">บทที่ 1 — อัตราการเกิดปฏิกิริยาเคมี</div>
+    <div class="chapter-sub">Chemical Kinetics · Rate of Reaction</div>
+  </div>
+</div>
+
+<!-- SECTION 1: RATE DEFINITION -->
+<section id="rate" class="reveal">
+  <div class="sec-header"><span class="sec-num">01</span><h2 class="sec-title">นิยามอัตราการเกิดปฏิกิริยา</h2></div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">อัตราการเกิดปฏิกิริยา (Reaction Rate)</div>
+      <div class="eq-block">Rate = −Δ[A] / Δt = +Δ[B] / Δt</div>
+      <div class="eq-sub">[ ] = ความเข้มข้น mol/L · t = เวลา (s)</div>
+      <div class="callout" style="margin-top:0.6rem;font-size:13px">
+        สำหรับ: <strong style="color:var(--text)">aA + bB → cC + dD</strong><br>
+        Rate = <strong style="color:var(--accent2)">−(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = +(1/c)Δ[C]/Δt = +(1/d)Δ[D]/Δt</strong>
+      </div>
+      <hr class="div">
+      <div style="font-size:13px;color:var(--text2);line-height:1.85">
+        <div><strong style="color:var(--text)">อัตราเฉลี่ย (Average Rate):</strong><br>Rate_avg = ΔConcentration / Δt</div>
+        <div style="margin-top:0.4rem"><strong style="color:var(--text)">อัตราขณะใดขณะหนึ่ง (Instantaneous Rate):</strong><br>Rate_inst = d[A]/dt (ความชันของ tangent บน concentration-time graph)</div>
+      </div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">กฎอัตรา (Rate Law)</div>
+      <div class="eq-block b" style="font-size:15px">Rate = k[A]ᵐ[B]ⁿ</div>
+      <div class="eq-sub">k = rate constant · m, n = order w.r.t. A, B</div>
+      <hr class="div">
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">
+        <div><strong style="color:var(--text)">Overall order</strong> = m + n</div>
+        <div><span class="badge bb">Zero Order (m=0)</span> Rate = k · [A]⁰ = k (คงที่)</div>
+        <div><span class="badge bg">First Order (m=1)</span> Rate = k[A]</div>
+        <div><span class="badge bam">Second Order (m=2)</span> Rate = k[A]²</div>
+      </div>
+      <div class="callout am" style="margin-top:0.6rem;font-size:12px">
+        ⚠️ Order ต้องหาจากการทดลองเท่านั้น ไม่ใช่จากสัมประสิทธิ์ใน balanced equation!
+      </div>
+    </div>
+  </div>
+
+  <!-- Rate from experiment table -->
+  <div class="card cam" style="margin-bottom:1rem">
+    <div class="card-label">การหา Order จากข้อมูลการทดลอง ⭐ วิธีการมาตรฐาน</div>
+    <div class="grid g2" style="margin-top:0.5rem">
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--amber);margin-bottom:6px">วิธีการ: เปรียบเทียบการทดลองที่ความเข้มข้นตัวหนึ่งคงที่</div>
+        <div class="table-wrap">
+          <table class="sum-table">
+            <thead><tr><th>Exp</th><th>[A] (M)</th><th>[B] (M)</th><th>Rate (M/s)</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>0.1</td><td>0.1</td><td>2×10⁻³</td></tr>
+              <tr><td>2</td><td>0.2</td><td>0.1</td><td>4×10⁻³</td></tr>
+              <tr><td>3</td><td>0.1</td><td>0.3</td><td>18×10⁻³</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">
+        <div><strong style="color:var(--text)">หา order w.r.t. A:</strong><br>
+        Exp 1→2: [A] ×2, [B]คงที่ → Rate ×2<br>
+        2¹ = 2 → <strong style="color:var(--green)">order A = 1</strong></div>
+        <div style="margin-top:6px"><strong style="color:var(--text)">หา order w.r.t. B:</strong><br>
+        Exp 1→3: [B] ×3, [A]คงที่ → Rate ×9<br>
+        3² = 9 → <strong style="color:var(--green)">order B = 2</strong></div>
+        <div style="margin-top:6px">Rate = k[A][B]² · overall order = 3<br>
+        k = Rate / [A][B]² = 2×10⁻³/(0.1×0.01) = <strong style="color:var(--accent2)">2 M⁻²s⁻¹</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive rate graph -->
+  <div class="card">
+    <div class="card-label">กราฟความเข้มข้น-เวลา อินเทอร์แอคทีฟ</div>
+    <canvas id="rate-canvas" height="200" style="width:100%;background:var(--bg3);margin-top:0.6rem"></canvas>
+    <div style="margin-top:0.75rem">
+      <div class="ctrl-row"><label>Order (0, 1, หรือ 2)</label>
+        <input type="range" id="rate-order" min="0" max="2" value="1" step="1">
+        <span class="val" id="rate-order-out">1st Order</span>
+      </div>
+      <div class="ctrl-row"><label>Rate Constant k</label>
+        <input type="range" id="rate-k" min="1" max="20" value="5">
+        <span class="val" id="rate-k-out">0.05</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.5rem;font-size:12px">
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:2px;background:var(--blue)"></div><span style="color:var(--text2)">[Reactant] ลดลง</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:2px;background:var(--green)"></div><span style="color:var(--text2)">[Product] เพิ่มขึ้น</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FACTORS -->
+<section id="factors" class="reveal">
+  <div class="sec-header"><span class="sec-num">02</span><h2 class="sec-title">ปัจจัยที่มีผลต่ออัตราปฏิกิริยา</h2></div>
+
+  <div class="grid g3" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">1. ความเข้มข้น</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.3rem">
+        <div>• สูงขึ้น → โอกาสชนกันมากขึ้น → Rate สูงขึ้น</div>
+        <div>• ผลต่อ Rate ขึ้นกับ Order ของสาร</div>
+        <div>• Rate = k[A]ᵐ[B]ⁿ</div>
+      </div>
+      <canvas id="conc-canvas" height="90" style="width:100%;background:var(--bg3);margin-top:0.5rem"></canvas>
+    </div>
+    <div class="card cb">
+      <div class="card-label">2. อุณหภูมิ</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.3rem">
+        <div>• สูงขึ้น → โมเลกุลมีพลังงานมากขึ้น</div>
+        <div>• Rate เพิ่มขึ้น ~2–3 เท่า ต่อ 10°C</div>
+        <div>• Arrhenius Equation:</div>
+        <div class="eq-block b" style="font-size:12px">k = A·e^(−Ea/RT)</div>
+        <div class="eq-sub">A = frequency factor · Ea = activation energy · R = 8.314 J/mol·K</div>
+        <div class="eq-block b" style="font-size:12px;margin-top:0.3rem">ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂)</div>
+      </div>
+    </div>
+    <div class="card cg">
+      <div class="card-label">3. พื้นที่ผิว</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.3rem">
+        <div>• ของแข็งบดละเอียดมากขึ้น</div>
+        <div>• พื้นที่ผิวมาก → โมเลกุลชนกันมากขึ้น</div>
+        <div>• Rate สูงขึ้นมาก</div>
+        <div>• ตัวอย่าง: แป้งบดละเอียดระเบิดได้</div>
+      </div>
+      <canvas id="surface-canvas" height="90" style="width:100%;background:var(--bg3);margin-top:0.5rem"></canvas>
+    </div>
+    <div class="card ct">
+      <div class="card-label">4. ตัวเร่งปฏิกิริยา (Catalyst)</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.3rem">
+        <div>• ลด Activation Energy (Ea) → Rate สูงขึ้น</div>
+        <div>• ไม่ถูกใช้หมด · ไม่เปลี่ยน equilibrium</div>
+        <div>• เร่งทั้งปฏิกิริยาไปข้างหน้าและย้อนกลับ</div>
+        <div>• <strong style="color:var(--teal)">Homogeneous:</strong> เฟสเดียวกับ reactant</div>
+        <div>• <strong style="color:var(--teal)">Heterogeneous:</strong> เฟสต่างกัน (Ni, Pt)</div>
+        <div>• <strong style="color:var(--teal)">Enzyme:</strong> ตัวเร่งชีวภาพ</div>
+      </div>
+    </div>
+    <div class="card cp">
+      <div class="card-label">5. ความดัน (แก๊สเท่านั้น)</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.3rem">
+        <div>• ความดันสูงขึ้น → โมเลกุลแก๊สอัดกันมากขึ้น</div>
+        <div>• เทียบเท่ากับเพิ่มความเข้มข้น</div>
+        <div>• Rate สูงขึ้น</div>
+        <div>• มีผลกับระบบที่มีแก๊สเท่านั้น</div>
+      </div>
+    </div>
+    <div class="card co">
+      <div class="card-label">6. แสงสว่าง (บางปฏิกิริยา)</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.3rem">
+        <div>• Photochemical reactions</div>
+        <div>• แสงให้พลังงานกระตุ้นโมเลกุล</div>
+        <div>• ตัวอย่าง: CH₄ + Cl₂ → UV light ทำให้เกิด</div>
+        <div>• การสังเคราะห์แสง</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: ACTIVATION ENERGY -->
+<section id="activation" class="reveal">
+  <div class="sec-header"><span class="sec-num">03</span><h2 class="sec-title">พลังงานกระตุ้นและทฤษฎีการชน</h2></div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">Collision Theory (ทฤษฎีการชน)</div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.4rem">
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.65rem 0.9rem;font-size:13px">
+          <strong style="color:var(--accent)">เงื่อนไขที่ทำให้ปฏิกิริยาเกิด:</strong><br>
+          <span style="color:var(--text2)">1. โมเลกุลต้องชนกัน<br>2. ชนด้วยทิศทางที่ถูกต้อง (Orientation)<br>3. ชนด้วยพลังงานมากพอ ≥ Ea</span>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.65rem 0.9rem;font-size:13px">
+          <strong style="color:var(--blue)">Transition State (Activated Complex)</strong><br>
+          <span style="color:var(--text2)">สถานะที่พลังงานสูงที่สุด — กึ่งกลางระหว่าง Reactants และ Products</span>
+        </div>
+      </div>
+      <div class="eq-block" style="margin-top:0.6rem;font-size:13px">Ea_forward = E_TS − E_reactants</div>
+      <div class="eq-block" style="font-size:13px">Ea_reverse = E_TS − E_products</div>
+      <div class="eq-block" style="font-size:13px">ΔH = Ea_forward − Ea_reverse</div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">Reaction Energy Diagram (Energy Profile)</div>
+      <canvas id="energy-canvas" height="200" style="width:100%;background:var(--bg3);margin-top:0.5rem"></canvas>
+      <div class="ctrl-row" style="margin-top:0.5rem">
+        <label>Ea (หน่วยสัมพัทธ์)</label>
+        <input type="range" id="ea-slider" min="20" max="80" value="50">
+        <span class="val" id="ea-out">50</span>
+      </div>
+      <div class="ctrl-row">
+        <label>ΔH (เอกซ์ → endo)</label>
+        <input type="range" id="dh-slider" min="-40" max="40" value="-20">
+        <span class="val" id="dh-out">-20</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maxwell-Boltzmann Distribution -->
+  <div class="card">
+    <div class="card-label">Maxwell-Boltzmann Distribution — การกระจายพลังงานโมเลกุล</div>
+    <canvas id="maxwell-canvas" height="180" style="width:100%;background:var(--bg3);margin-top:0.6rem"></canvas>
+    <div class="ctrl-row" style="margin-top:0.5rem">
+      <label>อุณหภูมิ T (K)</label>
+      <input type="range" id="mb-T" min="200" max="800" value="300" step="50">
+      <span class="val" id="mb-T-out">300 K</span>
+    </div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.5rem;font-size:12px">
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:2px;background:var(--blue)"></div><span style="color:var(--text2)">T ต่ำ</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:2px;background:var(--red)"></div><span style="color:var(--text2)">T สูง</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:4px;height:12px;background:var(--amber)"></div><span style="color:var(--text2)">Ea</span></div>
+    </div>
+    <div class="callout am" style="margin-top:0.75rem;font-size:13px">
+      เมื่อ T สูงขึ้น → กราฟแบน → โมเลกุลที่มีพลังงาน ≥ Ea มีมากขึ้น → Rate สูงขึ้น
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PART 2: EQUILIBRIUM ============================= -->
+<div class="chapter-div reveal">
+  <div class="chapter-icon">⚖️</div>
+  <div>
+    <div class="chapter-title">บทที่ 2 — สมดุลเคมี</div>
+    <div class="chapter-sub">Chemical Equilibrium · Kc · Kp · Le Chatelier's Principle</div>
+  </div>
+</div>
+
+<!-- SECTION 4: EQUILIBRIUM CONCEPT -->
+<section id="equilibrium" class="reveal">
+  <div class="sec-header"><span class="sec-num">04</span><h2 class="sec-title">แนวคิดสมดุลเคมี</h2></div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">สมดุลเคมีคืออะไร</div>
+      <div style="display:flex;flex-direction:column;gap:0.45rem;margin-top:0.4rem">
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.65rem 0.9rem;font-size:13px">
+          <strong style="color:var(--accent)">Dynamic Equilibrium</strong><br>
+          <span style="color:var(--text2)">ปฏิกิริยาไปข้างหน้า (forward) และย้อนกลับ (reverse) เกิดขึ้นในอัตราเท่ากัน<br>ความเข้มข้นคงที่ แต่ปฏิกิริยายังเกิดขึ้นอยู่</span>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.65rem 0.9rem;font-size:13px">
+          <strong style="color:var(--blue)">สมบัติของสมดุล:</strong><br>
+          <span style="color:var(--text2)">• เกิดในระบบปิดเท่านั้น<br>• ความเข้มข้นของทุกสารคงที่ (ไม่จำเป็นต้องเท่ากัน)<br>• Rate_forward = Rate_reverse<br>• สมบัติทางกายภาพ (สี ความดัน ฯลฯ) คงที่</span>
+        </div>
+      </div>
+      <div class="callout r" style="margin-top:0.6rem;font-size:12px">
+        ⚠️ สมดุลไม่ใช่ความเข้มข้น = กัน แต่หมายถึง Rate_forward = Rate_reverse
+      </div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">กราฟสมดุล — อัตราการเกิดปฏิกิริยา</div>
+      <canvas id="equil-canvas" height="200" style="width:100%;background:var(--bg3);margin-top:0.5rem"></canvas>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:0.5rem;font-size:12px">
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:2px;background:var(--blue)"></div><span style="color:var(--text2)">Rate forward</span></div>
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:2px;background:var(--red)"></div><span style="color:var(--text2)">Rate reverse</span></div>
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:4px;height:12px;background:rgba(255,255,255,0.2)"></div><span style="color:var(--text2)">จุดสมดุล</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: K_eq -->
+<section id="keq" class="reveal">
+  <div class="sec-header"><span class="sec-num">05</span><h2 class="sec-title">ค่าคงที่สมดุล (Equilibrium Constant)</h2></div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">Kc และ Kp</div>
+      <div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:4px">สำหรับ: aA + bB ⇌ cC + dD</div>
+      <div class="eq-block" style="font-size:14px">Kc = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ)</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">Kc ใช้ความเข้มข้น (mol/L) · วัดที่อุณหภูมิคงที่</div>
+      <div class="eq-block" style="font-size:14px">Kp = (Pc)ᶜ(Pd)ᵈ / ((Pa)ᵃ(Pb)ᵇ)</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">Kp ใช้ความดันย่อย (partial pressure) · ใช้กับแก๊สเท่านั้น</div>
+      <div class="eq-block t" style="font-size:14px">Kp = Kc(RT)^Δn</div>
+      <div class="eq-sub">Δn = (โมลแก๊สผลิตภัณฑ์) − (โมลแก๊ส reactant) · R = 0.082 L·atm/mol·K</div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">การตีความค่า K</div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.4rem">
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.7rem 0.9rem;font-size:13px">
+          <strong style="color:var(--green)">K >> 1 (เช่น K > 10³)</strong><br>
+          <span style="color:var(--text2)">สมดุลเอียงไปทาง Products · ปฏิกิริยาเกิดมาก</span>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.7rem 0.9rem;font-size:13px">
+          <strong style="color:var(--amber)">K ≈ 1 (เช่น 10⁻³ &lt; K &lt; 10³)</strong><br>
+          <span style="color:var(--text2)">มีทั้ง Reactants และ Products ที่สมดุล</span>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.7rem 0.9rem;font-size:13px">
+          <strong style="color:var(--red)">K << 1 (เช่น K &lt; 10⁻³)</strong><br>
+          <span style="color:var(--text2)">สมดุลเอียงไปทาง Reactants · ปฏิกิริยาเกิดน้อย</span>
+        </div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.7rem 0.9rem;font-size:13px">
+          <strong style="color:var(--teal)">K ขึ้นกับอุณหภูมิเท่านั้น</strong><br>
+          <span style="color:var(--text2)">ไม่ขึ้นกับความเข้มข้นเริ่มต้น ตัวเร่ง หรือความดัน</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- K rules -->
+  <div class="card cam" style="margin-bottom:1rem">
+    <div class="card-label">กฎสำคัญของ K ⭐</div>
+    <div class="grid g3" style="margin-top:0.5rem">
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--amber);margin-bottom:4px">กลับปฏิกิริยา</div>
+        <div class="eq-block am" style="font-size:12px">K_reverse = 1 / K_forward</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--green);margin-bottom:4px">คูณสัมประสิทธิ์ด้วย n</div>
+        <div class="eq-block g" style="font-size:12px">K_new = K_original^n</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--blue);margin-bottom:4px">บวกสมการ</div>
+        <div class="eq-block b" style="font-size:12px">K_total = K₁ × K₂</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ICE Table -->
+  <div class="card ca">
+    <div class="card-label">ตาราง ICE (Initial · Change · Equilibrium) ⭐⭐ สำคัญมาก</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:0.75rem">ตัวอย่าง: N₂ + 3H₂ ⇌ 2NH₃ · เริ่มด้วย [N₂]=1.0, [H₂]=3.0, [NH₃]=0 · หา [NH₃] ที่ equilibrium เมื่อ [N₂] = 0.6 M</div>
+    <div class="table-wrap">
+      <table class="ice-table">
+        <thead>
+          <tr><th></th><th>N₂</th><th>3H₂</th><th>2NH₃</th></tr>
+        </thead>
+        <tbody>
+          <tr class="initial"><td class="row-label">I (เริ่มต้น)</td><td>1.0</td><td>3.0</td><td>0</td></tr>
+          <tr class="change"><td class="row-label">C (เปลี่ยนแปลง)</td><td>−x</td><td>−3x</td><td>+2x</td></tr>
+          <tr class="equil"><td class="row-label">E (ที่สมดุล)</td><td>1.0−x</td><td>3.0−3x</td><td>2x</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-size:13px;color:var(--text2);margin-top:0.75rem;line-height:1.85">
+      <strong style="color:var(--text)">แก้หา x:</strong> [N₂] ที่สมดุล = 0.6 M → 1.0 − x = 0.6 → x = 0.4<br>
+      ∴ [NH₃] = 2x = <strong style="color:var(--accent2)">0.8 M</strong> · [H₂] = 3.0 − 3(0.4) = <strong style="color:var(--accent2)">1.8 M</strong>
+    </div>
+    <div class="callout" style="margin-top:0.5rem;font-size:12px">
+      สัดส่วนการเปลี่ยนแปลงต้องเป็นไปตามสัมประสิทธิ์ใน balanced equation เสมอ
+    </div>
+  </div>
+
+  <!-- Reaction Quotient Q -->
+  <div class="card cp" style="margin-top:1rem">
+    <div class="card-label">Reaction Quotient (Q) — เปรียบเทียบกับ K</div>
+    <div class="eq-block p" style="font-size:14px">Q = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ) · สูตรเดียวกับ K แต่ใช้ค่า ณ เวลาใดก็ได้</div>
+    <div class="grid g3" style="margin-top:0.75rem">
+      <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.75rem;font-size:13px;text-align:center">
+        <div style="color:var(--red);font-size:18px;margin-bottom:4px">Q &lt; K</div>
+        <div style="color:var(--text2)">ปฏิกิริยาเดินไป<br><strong style="color:var(--green)">ข้างหน้า →</strong></div>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.75rem;font-size:13px;text-align:center">
+        <div style="color:var(--green);font-size:18px;margin-bottom:4px">Q = K</div>
+        <div style="color:var(--text2)">อยู่ที่<br><strong style="color:var(--accent)">สมดุล ⇌</strong></div>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.75rem;font-size:13px;text-align:center">
+        <div style="color:var(--blue);font-size:18px;margin-bottom:4px">Q &gt; K</div>
+        <div style="color:var(--text2)">ปฏิกิริยาเดินไป<br><strong style="color:var(--red)">← ย้อนกลับ</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: LE CHATELIER -->
+<section id="lechatelier" class="reveal">
+  <div class="sec-header"><span class="sec-num">06</span><h2 class="sec-title">หลักของเลอชาเตอลิเอ (Le Chatelier's Principle)</h2></div>
+
+  <div class="callout b" style="margin-bottom:1rem">
+    <strong style="color:var(--text)">หลักการ:</strong> ถ้าระบบที่อยู่ในสมดุลถูกรบกวน ระบบจะพยายามเปลี่ยนแปลงเพื่อ<strong style="color:var(--text)">ต่อต้านการรบกวน</strong>นั้น จนกระทั่งเข้าสู่สมดุลใหม่
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="card-label">ผลของการรบกวนต่อสมดุล</div>
+    <div class="table-wrap" style="margin-top:0.5rem">
+      <table class="sum-table">
+        <thead><tr><th>การรบกวน</th><th>ปฏิกิริยาเดินไปทาง</th><th>K เปลี่ยน?</th><th>หมายเหตุ</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge bg">เพิ่มความเข้มข้น Reactant</span></td><td>ข้างหน้า → Products มากขึ้น</td><td><span class="badge br">ไม่เปลี่ยน</span></td><td>Q &lt; K → เดินไปข้างหน้า</td></tr>
+          <tr><td><span class="badge br">ลดความเข้มข้น Reactant</span></td><td>← ย้อนกลับ</td><td><span class="badge br">ไม่เปลี่ยน</span></td><td>Q &gt; K → เดินย้อนกลับ</td></tr>
+          <tr><td><span class="badge bb">เพิ่มความดัน / ลดปริมาตร</span></td><td>ด้านที่มีโมลแก๊สน้อยกว่า</td><td><span class="badge br">ไม่เปลี่ยน</span></td><td>Δn=0 ไม่มีผล</td></tr>
+          <tr><td><span class="badge bt">ลดความดัน / เพิ่มปริมาตร</span></td><td>ด้านที่มีโมลแก๊สมากกว่า</td><td><span class="badge br">ไม่เปลี่ยน</span></td><td></td></tr>
+          <tr><td><span class="badge bo">เพิ่มอุณหภูมิ</span></td><td>ด้านดูดความร้อน (endothermic)</td><td><span class="badge bg">เปลี่ยน ✓</span></td><td>K เพิ่มถ้า endothermic</td></tr>
+          <tr><td><span class="badge bam">ลดอุณหภูมิ</span></td><td>ด้านคายความร้อน (exothermic)</td><td><span class="badge bg">เปลี่ยน ✓</span></td><td>K ลดถ้า endothermic</td></tr>
+          <tr><td><span class="badge ba">เพิ่มตัวเร่งปฏิกิริยา</span></td><td>ไม่เอียงไปด้านใด</td><td><span class="badge br">ไม่เปลี่ยน</span></td><td>เข้าสมดุลเร็วขึ้นเท่านั้น</td></tr>
+          <tr><td><span class="badge ba">เพิ่ม inert gas (ปริมาตรคงที่)</span></td><td>ไม่มีผล</td><td><span class="badge br">ไม่เปลี่ยน</span></td><td>ความดันย่อยไม่เปลี่ยน</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Haber Process Example -->
+  <div class="card cg">
+    <div class="card-label">ตัวอย่าง: กระบวนการฮาเบอร์ (Haber Process) — การผลิตแอมโมเนีย</div>
+    <div class="rxn"><span class="r1">N₂(g) + 3H₂(g)</span><span class="rxn-arrow">⇌</span><span class="prod">2NH₃(g)</span><span style="color:var(--text2)">ΔH = −92 kJ/mol</span></div>
+    <div class="grid g2" style="margin-top:0.75rem">
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">
+        <div><strong style="color:var(--green)">เพื่อเพิ่ม NH₃:</strong></div>
+        <div>✓ เพิ่ม [N₂] หรือ [H₂]</div>
+        <div>✓ เพิ่มความดัน (โมลแก๊ส: 4 → 2)</div>
+        <div>✓ ลดอุณหภูมิ (ปฏิกิริยา Exothermic)</div>
+        <div>✓ ดึง NH₃ ออกจากระบบ</div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9">
+        <div><strong style="color:var(--amber)">ในทางปฏิบัติ:</strong></div>
+        <div>• T = 400–500°C (ประนีประนอมระหว่าง Rate กับ Yield)</div>
+        <div>• P = 150–300 atm</div>
+        <div>• Catalyst: Fe พร้อม K₂O และ Al₂O₃</div>
+        <div>• NH₃ ถูกแยกออกอย่างต่อเนื่อง</div>
+      </div>
+    </div>
+    <div class="callout g" style="margin-top:0.75rem;font-size:13px">
+      อุณหภูมิต่ำ = Yield สูงแต่ Rate ช้า · ดังนั้นใช้ T ปานกลาง ~450°C กับ Catalyst เพื่อให้ Rate เร็วพอในเชิงอุตสาหกรรม
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PART 3: GASES ============================= -->
+<div class="chapter-div reveal">
+  <div class="chapter-icon">💨</div>
+  <div>
+    <div class="chapter-title">บทที่ 3 — แก๊สและสมบัติของแก๊ส</div>
+    <div class="chapter-sub">Gases & Properties · Gas Laws · Kinetic Theory</div>
+  </div>
+</div>
+
+<!-- SECTION 7: GAS PROPERTIES -->
+<section id="gas-props" class="reveal">
+  <div class="sec-header"><span class="sec-num">07</span><h2 class="sec-title">สมบัติของแก๊ส</h2></div>
+
+  <div class="grid g3" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">สมบัติทั่วไปของแก๊ส</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9;margin-top:0.3rem">
+        <div>• ไม่มีรูปร่าง ไม่มีปริมาตรแน่นอน</div>
+        <div>• ขยายเต็มภาชนะ</div>
+        <div>• อนุภาคอยู่ห่างกันมาก</div>
+        <div>• เคลื่อนที่สุ่มอย่างต่อเนื่อง</div>
+        <div>• อัดได้ง่าย (Compressible)</div>
+        <div>• ผสมกันได้ทุกสัดส่วน (Miscible)</div>
+        <div>• ความหนาแน่นต่ำมาก</div>
+      </div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">หน่วยความดัน</div>
+      <div class="table-wrap" style="margin-top:0.4rem">
+        <table class="sum-table">
+          <thead><tr><th>หน่วย</th><th>เท่ากับ</th></tr></thead>
+          <tbody>
+            <tr><td>1 atm</td><td>101,325 Pa = 101.325 kPa</td></tr>
+            <tr><td>1 atm</td><td>760 mmHg = 760 torr</td></tr>
+            <tr><td>1 atm</td><td>14.7 psi</td></tr>
+            <tr><td>1 bar</td><td>100,000 Pa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-top:0.5rem;line-height:1.7">
+        <strong style="color:var(--text)">STP:</strong> 0°C (273.15 K) · 1 atm<br>
+        <strong style="color:var(--text)">SATP:</strong> 25°C (298.15 K) · 100 kPa<br>
+        <strong style="color:var(--text)">แก๊ส 1 mol ที่ STP:</strong> 22.4 L<br>
+        <strong style="color:var(--text)">แก๊ส 1 mol ที่ SATP:</strong> 24.8 L
+      </div>
+    </div>
+    <div class="card cg">
+      <div class="card-label">ค่าคงตัวแก๊ส R</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.9;margin-top:0.3rem">
+        <div class="eq-block g" style="font-size:12px">R = 8.314 J/mol·K = 8.314 Pa·m³/mol·K</div>
+        <div class="eq-block g" style="font-size:12px">R = 0.08206 L·atm/mol·K</div>
+        <div class="eq-block g" style="font-size:12px">R = 8.314 L·kPa/mol·K</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:0.5rem">
+          เลือก R ให้ตรงกับหน่วยที่ใช้ใน PV = nRT
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: GAS LAWS -->
+<section id="gas-laws" class="reveal">
+  <div class="sec-header"><span class="sec-num">08</span><h2 class="sec-title">กฎของแก๊ส</h2></div>
+
+  <div class="grid g3" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">กฎของบอยล์ (T คงที่)</div>
+      <div class="eq-block" style="font-size:16px">PV = คงที่</div>
+      <div class="eq-block" style="font-size:14px">P₁V₁ = P₂V₂</div>
+      <div class="eq-sub">T, n คงที่ · Isothermal</div>
+      <canvas id="boyle-canvas" height="100" style="width:100%;background:var(--bg3);margin:0.5rem 0"></canvas>
+      <div style="font-size:12px;color:var(--text2)">P ∝ 1/V · กราฟ P vs V เป็น Hyperbola · กราฟ P vs 1/V เป็นเส้นตรง</div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">กฎของชาร์ล (P คงที่)</div>
+      <div class="eq-block b" style="font-size:16px">V/T = คงที่</div>
+      <div class="eq-block b" style="font-size:14px">V₁/T₁ = V₂/T₂</div>
+      <div class="eq-sub">P, n คงที่ · Isobaric · T ต้องเป็น Kelvin!</div>
+      <canvas id="charles-canvas" height="100" style="width:100%;background:var(--bg3);margin:0.5rem 0"></canvas>
+      <div style="font-size:12px;color:var(--text2)">V ∝ T · กราฟ V vs T เป็นเส้นตรงผ่านจุดกำเนิด (0 K)</div>
+    </div>
+    <div class="card cg">
+      <div class="card-label">กฎเกย์-ลูสแซก (V คงที่)</div>
+      <div class="eq-block g" style="font-size:16px">P/T = คงที่</div>
+      <div class="eq-block g" style="font-size:14px">P₁/T₁ = P₂/T₂</div>
+      <div class="eq-sub">V, n คงที่ · Isochoric · T เป็น Kelvin</div>
+      <canvas id="gaylu-canvas" height="100" style="width:100%;background:var(--bg3);margin:0.5rem 0"></canvas>
+      <div style="font-size:12px;color:var(--text2)">P ∝ T · ถังแก๊สระเบิดเพราะความร้อน</div>
+    </div>
+  </div>
+
+  <!-- Ideal Gas Law Interactive -->
+  <div class="card cam" style="margin-bottom:1rem">
+    <div class="card-label">กฎแก๊สอุดมคติ PV = nRT — อินเทอร์แอคทีฟ</div>
+    <canvas id="ideal-canvas" height="180" style="width:100%;background:var(--bg3);margin-top:0.6rem"></canvas>
+    <div style="margin-top:0.75rem">
+      <div class="ctrl-row"><label>อุณหภูมิ T (K)</label><input type="range" id="ig-T" min="100" max="700" value="300"><span class="val" id="ig-T-out">300 K</span></div>
+      <div class="ctrl-row"><label>ปริมาตร V (L)</label><input type="range" id="ig-V" min="1" max="50" value="10"><span class="val" id="ig-V-out">10 L</span></div>
+      <div class="ctrl-row"><label>จำนวนโมล n</label><input type="range" id="ig-n" min="1" max="10" value="2" step="0.5"><span class="val" id="ig-n-out">2 mol</span></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;margin-top:0.6rem;font-size:13px;color:var(--text3)">
+      P = <span id="ig-P" style="color:var(--accent2);font-family:var(--mono);font-weight:600;margin-left:4px">—</span> kPa &nbsp;&nbsp;
+      ρ = <span id="ig-rho" style="color:var(--teal);font-family:var(--mono);font-weight:600;margin-left:4px">—</span> g/L (สำหรับแก๊ส M=28)
+    </div>
+  </div>
+
+  <!-- Dalton's Law + Graham's Law -->
+  <div class="grid g2">
+    <div class="card cp">
+      <div class="card-label">กฎของดาลตัน — ความดันรวม</div>
+      <div class="eq-block p" style="font-size:15px">P_total = P₁ + P₂ + P₃ + ...</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">Pᵢ = ความดันย่อย (Partial Pressure) ของแก๊สแต่ละชนิด</div>
+      <div class="eq-block p" style="font-size:14px">Pᵢ = Xᵢ × P_total</div>
+      <div class="eq-sub">Xᵢ = mole fraction ของแก๊ส i = nᵢ/n_total</div>
+      <hr class="div">
+      <div class="card-body" style="font-size:13px">
+        ตัวอย่าง: แก๊สผสม N₂ 0.4 mol + O₂ 0.1 mol ที่ 2 atm<br>
+        X_N₂ = 0.4/0.5 = 0.8 · P_N₂ = 0.8 × 2 = <strong style="color:var(--accent2)">1.6 atm</strong><br>
+        X_O₂ = 0.1/0.5 = 0.2 · P_O₂ = 0.2 × 2 = <strong style="color:var(--accent2)">0.4 atm</strong>
+      </div>
+    </div>
+    <div class="card ct">
+      <div class="card-label">กฎของเกรแฮม — อัตราการแพร่ (Diffusion/Effusion)</div>
+      <div class="eq-block t" style="font-size:14px">r₁/r₂ = √(M₂/M₁)</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">r = อัตราการแพร่/effusion · M = มวลโมลาร์ (g/mol)</div>
+      <div class="card-body" style="font-size:13px;line-height:1.85;margin-top:0.4rem">
+        <div>แก๊วเบา (M น้อย) → แพร่เร็วกว่า</div>
+        <div>แก๊สหนัก (M มาก) → แพร่ช้ากว่า</div>
+        <hr class="div">
+        <div>ตัวอย่าง: H₂ vs O₂<br>
+        r_H₂/r_O₂ = √(32/2) = √16 = <strong style="color:var(--teal)">4</strong><br>
+        H₂ แพร่เร็วกว่า O₂ ถึง 4 เท่า</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: KINETIC THEORY -->
+<section id="kinetic" class="reveal">
+  <div class="sec-header"><span class="sec-num">09</span><h2 class="sec-title">ทฤษฎีจลน์ของแก๊ส (Kinetic Molecular Theory)</h2></div>
+
+  <div class="grid g2" style="margin-bottom:1rem">
+    <div class="card ca">
+      <div class="card-label">สมมติฐานทฤษฎีจลน์ 5 ข้อ</div>
+      <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.4rem">
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.6rem 0.9rem;font-size:13px"><strong style="color:var(--accent)">1.</strong><span style="color:var(--text2)"> โมเลกุลมีจำนวนมาก เคลื่อนที่สุ่มทุกทิศทาง</span></div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.6rem 0.9rem;font-size:13px"><strong style="color:var(--accent)">2.</strong><span style="color:var(--text2)"> ขนาดโมเลกุลเล็กมากเทียบกับระยะห่าง (point mass)</span></div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.6rem 0.9rem;font-size:13px"><strong style="color:var(--accent)">3.</strong><span style="color:var(--text2)"> การชนยืดหยุ่นสมบูรณ์ (elastic collision) ไม่สูญเสีย KE</span></div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.6rem 0.9rem;font-size:13px"><strong style="color:var(--accent)">4.</strong><span style="color:var(--text2)"> ไม่มีแรงกระทำระหว่างโมเลกุล (ยกเว้นขณะชน)</span></div>
+        <div style="background:var(--bg3);border-radius:var(--r-sm);padding:0.6rem 0.9rem;font-size:13px"><strong style="color:var(--accent)">5.</strong><span style="color:var(--text2)"> KE เฉลี่ย ∝ อุณหภูมิ (Kelvin) เท่านั้น</span></div>
+      </div>
+    </div>
+    <div class="card cb">
+      <div class="card-label">สมการพลังงานจลน์และความเร็ว</div>
+      <div class="eq-block b" style="font-size:14px">KE_avg = (3/2) kT = (3/2) (R/Nₐ) T</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">k = 1.38×10⁻²³ J/K (Boltzmann) · ต่อโมเลกุล</div>
+      <div class="eq-block b" style="font-size:14px">KE_total = (3/2) nRT</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">สำหรับ n mol</div>
+      <div class="eq-block b" style="font-size:14px">v_rms = √(3RT/M)</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">Root-mean-square speed · M = มวลโมลาร์ kg/mol</div>
+      <div class="eq-block b" style="font-size:13px">v_avg = √(8RT/πM) &nbsp;|&nbsp; v_mp = √(2RT/M)</div>
+      <div class="eq-sub">v_rms > v_avg > v_mp เสมอ</div>
+    </div>
+  </div>
+
+  <!-- Real vs Ideal Gas -->
+  <div class="grid g2">
+    <div class="card co">
+      <div class="card-label">แก๊สจริง vs แก๊สอุดมคติ</div>
+      <div class="table-wrap" style="margin-top:0.4rem">
+        <table class="sum-table">
+          <thead><tr><th>สมบัติ</th><th>แก๊สอุดมคติ</th><th>แก๊สจริง</th></tr></thead>
+          <tbody>
+            <tr><td>ขนาดโมเลกุล</td><td>= 0 (จุด)</td><td>มีขนาดจริง</td></tr>
+            <tr><td>แรงระหว่างโมเลกุล</td><td>= 0</td><td>มีแรง vdW</td></tr>
+            <tr><td>PV = nRT</td><td>ตลอดเวลา</td><td>เบี่ยงเบนที่ P สูง / T ต่ำ</td></tr>
+            <tr><td>การชน</td><td>Perfectly elastic</td><td>มีการถ่ายโอน KE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout o" style="margin-top:0.6rem;font-size:12px">
+        แก๊สจริงประพฤติตนใกล้เคียงแก๊สอุดมคติที่: <strong>T สูง, P ต่ำ</strong> (โมเลกุลห่างกัน แรง vdW น้อย)
+      </div>
+    </div>
+    <div class="card cp">
+      <div class="card-label">Van der Waals Equation — แก๊สจริง</div>
+      <div class="eq-block p" style="font-size:13px">(P + an²/V²)(V − nb) = nRT</div>
+      <div class="eq-sub" style="margin-bottom:0.5rem">a = การแก้ไขแรงดึงดูดระหว่างโมเลกุล · b = การแก้ไขปริมาตรโมเลกุล</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.85;margin-top:0.4rem">
+        <div>• <strong style="color:var(--text)">+an²/V²</strong> ชดเชยแรงดึงดูดที่ทำให้ P จริงต่ำกว่า</div>
+        <div>• <strong style="color:var(--text)">−nb</strong> ชดเชยปริมาตรที่โมเลกุลครอบครองจริง</div>
+        <div>• a มาก = แรงดึงดูดมาก (เช่น H₂O)</div>
+        <div>• b มาก = โมเลกุลใหญ่ (เช่น CCl₄)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="reveal">
+  <div class="sec-header"><span class="sec-num">สรุป</span><h2 class="sec-title">ตารางสรุปสูตรทั้งหมด</h2></div>
+
+  <div style="font-size:14px;font-weight:500;color:var(--accent);margin-bottom:0.75rem;font-family:var(--mono)">— อัตราปฏิกิริยา —</div>
+  <div class="table-wrap" style="margin-bottom:1rem">
+    <table class="sum-table">
+      <thead><tr><th>ปริมาณ</th><th>สมการ</th><th>หน่วย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td>อัตราปฏิกิริยา</td><td><span class="ei">Rate = −(1/a)Δ[A]/Δt</span></td><td>mol/L·s</td><td style="font-size:12px;color:var(--text3)">ตามสัมประสิทธิ์</td></tr>
+        <tr><td>กฎอัตรา</td><td><span class="ei">Rate = k[A]ᵐ[B]ⁿ</span></td><td>ขึ้นกับ order</td><td style="font-size:12px;color:var(--text3)">m,n จากการทดลอง</td></tr>
+        <tr><td>Arrhenius</td><td><span class="ei">k = Ae^(−Ea/RT)</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">R = 8.314 J/mol·K</td></tr>
+        <tr><td>ln(k₂/k₁)</td><td><span class="ei">(Ea/R)(1/T₁ − 1/T₂)</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">หา Ea</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:14px;font-weight:500;color:var(--accent);margin-bottom:0.75rem;font-family:var(--mono)">— สมดุลเคมี —</div>
+  <div class="table-wrap" style="margin-bottom:1rem">
+    <table class="sum-table">
+      <thead><tr><th>ปริมาณ</th><th>สมการ</th><th>หน่วย</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td>Kc</td><td><span class="ei">[C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ)</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">ไม่รวม pure solid/liquid</td></tr>
+        <tr><td>Kp</td><td><span class="ei">Kc(RT)^Δn</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">Δn = mol gas(prod) − mol gas(react)</td></tr>
+        <tr><td>Q vs K</td><td><span class="ei">Q&lt;K→forward, Q&gt;K→reverse</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">—</td></tr>
+        <tr><td>K กลับปฏิกิริยา</td><td><span class="ei">K' = 1/K</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">—</td></tr>
+        <tr><td>K คูณสมการ</td><td><span class="ei">K' = Kⁿ</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="font-size:14px;font-weight:500;color:var(--accent);margin-bottom:0.75rem;font-family:var(--mono)">— แก๊ส —</div>
+  <div class="table-wrap">
+    <table class="sum-table">
+      <thead><tr><th>กฎ</th><th>สมการ</th><th>คงที่ไว้</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>
+        <tr><td>บอยล์</td><td><span class="ei">P₁V₁ = P₂V₂</span></td><td>T, n</td><td style="font-size:12px;color:var(--text3)">P ∝ 1/V</td></tr>
+        <tr><td>ชาร์ล</td><td><span class="ei">V₁/T₁ = V₂/T₂</span></td><td>P, n</td><td style="font-size:12px;color:var(--text3)">T เป็น K</td></tr>
+        <tr><td>เกย์-ลูสแซก</td><td><span class="ei">P₁/T₁ = P₂/T₂</span></td><td>V, n</td><td style="font-size:12px;color:var(--text3)">T เป็น K</td></tr>
+        <tr><td>แก๊สรวม</td><td><span class="ei">P₁V₁/T₁ = P₂V₂/T₂</span></td><td>n</td><td style="font-size:12px;color:var(--text3)">—</td></tr>
+        <tr><td>แก๊สอุดมคติ</td><td><span class="ei">PV = nRT</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">R = 8.314 หรือ 0.082</td></tr>
+        <tr><td>ดาลตัน</td><td><span class="ei">P_tot = ΣPᵢ · Pᵢ = XᵢP_tot</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">Partial pressure</td></tr>
+        <tr><td>เกรแฮม</td><td><span class="ei">r₁/r₂ = √(M₂/M₁)</span></td><td>T,P</td><td style="font-size:12px;color:var(--text3)">Effusion/Diffusion</td></tr>
+        <tr><td>KE โมเลกุล</td><td><span class="ei">KE = 3/2 kT</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">ต่อโมเลกุล</td></tr>
+        <tr><td>v_rms</td><td><span class="ei">√(3RT/M)</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">M = kg/mol</td></tr>
+        <tr><td>van der Waals</td><td><span class="ei">(P + an²/V²)(V−nb) = nRT</span></td><td>—</td><td style="font-size:12px;color:var(--text3)">แก๊สจริง</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section id="problems" class="reveal">
+  <div class="sec-header"><span class="sec-num">โจทย์</span><h2 class="sec-title">ตัวอย่างโจทย์พร้อมเฉลย</h2></div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 1 · กฎอัตรา</span>
+      <span class="problem-q">จากข้อมูลการทดลอง: Exp 1: [A]=0.2, [B]=0.3, Rate=3.2×10⁻² · Exp 2: [A]=0.4, [B]=0.3, Rate=6.4×10⁻² · Exp 3: [A]=0.2, [B]=0.6, Rate=1.28×10⁻¹ จงหา (ก) order w.r.t. A และ B (ข) Rate constant k</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">Exp1: [A]=0.2,[B]=0.3,Rate=3.2×10⁻² &nbsp;|&nbsp; Exp2: [A]=0.4,[B]=0.3 &nbsp;|&nbsp; Exp3: [A]=0.2,[B]=0.6</div>
+      <div class="step"><div class="step-num">ก</div><div class="step-text"><strong style="color:var(--text)">หา order A (Exp 1→2):</strong> [A] ×2, [B] คงที่<br>Rate₂/Rate₁ = 6.4/3.2 = 2 = 2^m → m = <strong style="color:var(--accent2)">1 (First Order)</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><strong style="color:var(--text)">หา order B (Exp 1→3):</strong> [B] ×2, [A] คงที่<br>Rate₃/Rate₁ = 12.8/3.2 = 4 = 2^n → n = <strong style="color:var(--accent2)">2 (Second Order)</strong></div></div>
+      <div class="step"><div class="step-num">ข</div><div class="step-text">Rate = k[A][B]² → k = Rate/([A][B]²)<br>k = 3.2×10⁻² / (0.2 × 0.3²) = 3.2×10⁻² / 0.018 = <strong style="color:var(--accent2)">1.78 M⁻²s⁻¹</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">Rate = k[A][B]² · k ≈ 1.78 M⁻²s⁻¹ · Overall order = 3</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 2 · Arrhenius</span>
+      <span class="problem-q">ปฏิกิริยาหนึ่งมี k = 5.0×10⁻³ s⁻¹ ที่ 300 K และ k = 0.10 s⁻¹ ที่ 400 K จงหาพลังงานกระตุ้น Ea (R = 8.314 J/mol·K)</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">k₁ = 5.0×10⁻³ s⁻¹, T₁ = 300 K &nbsp;|&nbsp; k₂ = 0.10 s⁻¹, T₂ = 400 K</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">ln(0.10/5.0×10⁻³) = ln(20) = 2.996<br>1/T₁ − 1/T₂ = 1/300 − 1/400 = 4/1200 − 3/1200 = 1/1200 = 8.33×10⁻⁴ K⁻¹</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Ea = ln(k₂/k₁) × R / (1/T₁ − 1/T₂)<br>= 2.996 × 8.314 / (8.33×10⁻⁴) = <strong style="color:var(--accent2)">29,930 J/mol ≈ 29.9 kJ/mol</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">Ea ≈ 29.9 kJ/mol</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 3 · ตาราง ICE + Kc</span>
+      <span class="problem-q">H₂(g) + I₂(g) ⇌ 2HI(g) · เริ่มต้นใส่ H₂ = 1.0 mol/L และ I₂ = 1.0 mol/L ในขวด 1 L ที่ 430°C ที่สมดุลพบว่า [HI] = 1.56 mol/L จงหา (ก) [H₂] และ [I₂] ที่สมดุล (ข) Kc</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">[H₂]₀ = 1.0 M · [I₂]₀ = 1.0 M · [HI]₀ = 0 · [HI]_eq = 1.56 M</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">ตาราง ICE:<br>H₂ + I₂ → 2HI<br>I: 1.0 &nbsp;&nbsp; 1.0 &nbsp;&nbsp; 0<br>C: −x &nbsp;&nbsp; −x &nbsp;&nbsp; +2x<br>E: 1.0−x &nbsp; 1.0−x &nbsp; 2x</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">2x = 1.56 → x = 0.78<br>[H₂]_eq = 1.0 − 0.78 = <strong style="color:var(--accent2)">0.22 M</strong><br>[I₂]_eq = 1.0 − 0.78 = <strong style="color:var(--accent2)">0.22 M</strong></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Kc = [HI]² / ([H₂][I₂]) = (1.56)² / (0.22 × 0.22) = 2.4336 / 0.0484 = <strong style="color:var(--accent2)">50.3</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">[H₂] = [I₂] = 0.22 M · Kc = 50.3</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 4 · Kp และ Kc</span>
+      <span class="problem-q">N₂O₄(g) ⇌ 2NO₂(g) · Kc = 4.6×10⁻³ mol/L ที่ 25°C จงหา Kp ที่อุณหภูมิเดียวกัน (R = 0.082 L·atm/mol·K, T = 298 K)</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">Kc = 4.6×10⁻³ · T = 298 K · R = 0.082</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">หา Δn: โมลแก๊สผลิตภัณฑ์ − โมลแก๊ส reactant = 2 − 1 = <strong style="color:var(--accent2)">1</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Kp = Kc(RT)^Δn = 4.6×10⁻³ × (0.082 × 298)^1<br>= 4.6×10⁻³ × 24.436<br>= <strong style="color:var(--accent2)">0.1124 ≈ 0.11 atm</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">Kp ≈ 0.11 atm</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 5 · เลอชาเตอลิเอ</span>
+      <span class="problem-q">N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + 92 kJ · ระบบอยู่ในสมดุล สิ่งใดต่อไปนี้จะเพิ่มความเข้มข้นของ NH₃: (ก) เพิ่ม N₂ (ข) ลดความดัน (ค) เพิ่มอุณหภูมิ (ง) เพิ่ม Catalyst (จ) ดึง NH₃ ออก</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="step"><div class="step-num">ก</div><div class="step-text">เพิ่ม [N₂] → Q &lt; K → ปฏิกิริยาเดินไปข้างหน้า → NH₃ <strong style="color:var(--green)">เพิ่มขึ้น ✓</strong></div></div>
+      <div class="step"><div class="step-num">ข</div><div class="step-text">ลดความดัน → สมดุลเดินไปด้านที่มีโมลแก๊สมาก (1+3=4 > 2) → ด้าน Reactants → NH₃ <strong style="color:var(--red)">ลดลง ✗</strong></div></div>
+      <div class="step"><div class="step-num">ค</div><div class="step-text">ปฏิกิริยา Exothermic (放热) → เพิ่ม T → สมดุลเดินด้าน Endothermic (ย้อนกลับ) → NH₃ <strong style="color:var(--red)">ลดลง ✗</strong></div></div>
+      <div class="step"><div class="step-num">ง</div><div class="step-text">Catalyst ลด Ea ทั้ง forward และ reverse เท่ากัน → เข้าสมดุลเร็วขึ้น แต่ [NH₃] ที่สมดุล <strong style="color:var(--red)">ไม่เปลี่ยน ✗</strong></div></div>
+      <div class="step"><div class="step-num">จ</div><div class="step-text">ดึง NH₃ ออก → [NH₃] ลด → Q &lt; K → ปฏิกิริยาเดินข้างหน้า → ผลิต NH₃ มากขึ้น แต่ความเข้มข้นรวมอาจน้อยกว่าเดิม <strong style="color:var(--amber)">ขึ้นกับปริมาณ</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">เพิ่ม [NH₃]: (ก) เพิ่ม N₂ · ลด [NH₃]: (ข) ลด P, (ค) เพิ่ม T · ไม่เปลี่ยน: (ง) Catalyst</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 6 · แก๊ส กฎบอยล์+ชาร์ล</span>
+      <span class="problem-q">แก๊สมีปริมาตร 5.0 L ที่ 27°C ความดัน 2.0 atm จงหาปริมาตรที่ 127°C และ 4.0 atm</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">V₁=5.0 L · T₁=27°C=300 K · P₁=2.0 atm · T₂=127°C=400 K · P₂=4.0 atm</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">ใช้กฎแก๊สรวม: P₁V₁/T₁ = P₂V₂/T₂</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">V₂ = (P₁V₁T₂) / (T₁P₂) = (2.0 × 5.0 × 400) / (300 × 4.0) = 4000/1200 = <strong style="color:var(--accent2)">3.33 L</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">V₂ = 3.33 L (ลดลงเพราะ P เพิ่ม 2× ส่วน T เพิ่ม 4/3×)</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 7 · แก๊สอุดมคติ</span>
+      <span class="problem-q">แก๊สออกซิเจน (O₂, M=32 g/mol) 16 g ที่อุณหภูมิ 27°C ความดัน 200 kPa จงหาปริมาตร</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">m = 16 g · M = 32 g/mol · T = 27°C = 300 K · P = 200 kPa · R = 8.314 J/mol·K</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">n = m/M = 16/32 = <strong style="color:var(--accent2)">0.5 mol</strong></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">PV = nRT → V = nRT/P = (0.5 × 8.314 × 300) / 200,000<br>= 1247.1 / 200,000 = 6.24×10⁻³ m³ = <strong style="color:var(--accent2)">6.24 L</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">V = 6.24 L</div></div>
+    </div>
+  </div>
+
+  <div class="problem">
+    <div class="problem-head" onclick="tp(this)">
+      <span class="problem-num">โจทย์ 8 · ยาก · ICE + หา Kc จาก x</span>
+      <span class="problem-q">PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) · เริ่มด้วย PCl₅ = 0.80 mol/L เมื่อถึงสมดุล PCl₅ สลายตัวไป 40% จงหา Kc</span>
+      <span class="toggle-icon">＋</span>
+    </div>
+    <div class="problem-body">
+      <div class="given-box">[PCl₅]₀ = 0.80 M · แตกตัว 40%</div>
+      <div class="step"><div class="step-num">1</div><div class="step-text">x = 0.80 × 0.40 = 0.32 mol/L (ปริมาณที่สลายตัว)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">ตาราง ICE:<br>
+        PCl₅ &nbsp;&nbsp; PCl₃ &nbsp;&nbsp; Cl₂<br>
+        I: 0.80 &nbsp;&nbsp; 0 &nbsp;&nbsp;&nbsp;&nbsp; 0<br>
+        C: −0.32 &nbsp; +0.32 &nbsp; +0.32<br>
+        E: 0.48 &nbsp;&nbsp; 0.32 &nbsp;&nbsp; 0.32</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Kc = [PCl₃][Cl₂] / [PCl₅] = (0.32 × 0.32) / 0.48 = 0.1024 / 0.48 = <strong style="color:var(--accent2)">0.213 mol/L</strong></div></div>
+      <div class="answer-box"><div class="answer-label">คำตอบ</div><div class="answer-val">Kc ≈ 0.213 mol/L</div></div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem">
+    <div style="margin-bottom:0.5rem;font-size:14px;color:var(--text2)">สมดุลเคมี · อัตราปฏิกิริยา · แก๊ส · เคมี ม.6 เทอม 1</div>
+    <div style="color:var(--text3);font-family:var(--mono);font-size:12px">Chemistry M6 Term 1 Reference · Claude</div>
+  </div>
+</footer>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+function tp(h){const b=h.nextElementSibling,ic=h.querySelector('.toggle-icon');ic.textContent=b.classList.toggle('open')?'－':'＋';}
+
+function sc(id,h){
+  const c=document.getElementById(id),dpr=window.devicePixelRatio||1;
+  const pw=Math.max(200,c.parentElement.clientWidth-48);
+  c.width=pw*dpr;c.height=h*dpr;c.style.width=pw+'px';c.style.height=h+'px';
+  const ctx=c.getContext('2d');ctx.scale(dpr,dpr);return{ctx,W:pw,H:h};
+}
+
+/* ===== RATE GRAPH ===== */
+let rateAnim;
+function drawRateGraph(){
+  const order=+document.getElementById('rate-order').value;
+  const k=+document.getElementById('rate-k').value/100;
+  const labels=['0th Order','1st Order','2nd Order'];
+  document.getElementById('rate-order-out').textContent=labels[order];
+  document.getElementById('rate-k-out').textContent=k.toFixed(2);
+
+  const{ctx,W,H}=sc('rate-canvas',200);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=36,gW=W-pad-10,gH=H-pad-10;
+  ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=0.5;
+  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(pad+i*gW/5,pad);ctx.lineTo(pad+i*gW/5,pad+gH);ctx.stroke();ctx.beginPath();ctx.moveTo(pad,pad+i*gH/4);ctx.lineTo(pad+gW,pad+i*gH/4);ctx.stroke();}
+  ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+gH);ctx.stroke();
+  const C0=1.0,N=gW;
+  // Reactant (blue)
+  ctx.strokeStyle='#58a6ff';ctx.lineWidth=2.5;ctx.beginPath();
+  let prevY=null;
+  for(let x=0;x<N;x++){
+    const t=x/N*50;let C;
+    if(order===0)C=Math.max(0,C0-k*t);
+    else if(order===1)C=C0*Math.exp(-k*t);
+    else C=C0/(1+k*t*C0);
+    const y=pad+gH-(C/1.0)*gH;
+    if(x===0)ctx.moveTo(pad+x,y);else ctx.lineTo(pad+x,y);
+    prevY=C;
+  }
+  ctx.stroke();
+  // Product (green) = 1 - Reactant
+  ctx.strokeStyle='#3fb950';ctx.lineWidth=2;ctx.beginPath();
+  for(let x=0;x<N;x++){
+    const t=x/N*50;let C;
+    if(order===0)C=Math.max(0,C0-k*t);
+    else if(order===1)C=C0*Math.exp(-k*t);
+    else C=C0/(1+k*t*C0);
+    const prod=C0-C;
+    const y=pad+gH-(prod/1.0)*gH;
+    if(x===0)ctx.moveTo(pad+x,y);else ctx.lineTo(pad+x,y);
+  }
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='11px JetBrains Mono,monospace';
+  ctx.fillText('t →',pad+gW-14,pad+gH+14);
+  ctx.save();ctx.translate(14,pad+gH/2);ctx.rotate(-Math.PI/2);ctx.fillText('[conc] ↑',0,0);ctx.restore();
+  ctx.fillStyle='rgba(210,168,255,0.6)';ctx.fillText(labels[order],pad+10,pad+16);
+}
+['rate-order','rate-k'].forEach(id=>document.getElementById(id).addEventListener('input',drawRateGraph));
+
+/* ===== ENERGY DIAGRAM ===== */
+function drawEnergy(){
+  const Ea=+document.getElementById('ea-slider').value;
+  const dH=+document.getElementById('dh-slider').value;
+  document.getElementById('ea-out').textContent=Ea;
+  document.getElementById('dh-out').textContent=dH;
+  const{ctx,W,H}=sc('energy-canvas',200);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=30,gW=W-pad*2,gH=H-pad*2;
+  const rE=0.25,pE=0.25+dH/100*0.6,tsE=0.7+Ea/100*0.5;
+  function yPos(e){return pad+gH*(1-Math.min(1,Math.max(0,(e+0.2)/1.4)));}
+  const rxY=yPos(rE),pxY=yPos(pE),tsY=yPos(tsE);
+  // baseline
+  ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=0.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad,rxY);ctx.lineTo(pad+gW,rxY);ctx.stroke();ctx.setLineDash([]);
+  // curve
+  const pts=[[pad,rxY],[pad+gW*0.15,rxY],[pad+gW*0.5,tsY],[pad+gW*0.85,pxY],[pad+gW,pxY]];
+  ctx.strokeStyle='var(--accent)';ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length-1;i++){
+    const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;
+    ctx.quadraticCurveTo(pts[i][0],pts[i][1],mx,my);
+  }
+  ctx.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]);
+  ctx.stroke();
+  // Ea arrow
+  ctx.strokeStyle='rgba(88,166,255,0.6)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad+gW*0.3,rxY);ctx.lineTo(pad+gW*0.3,tsY);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#58a6ff';ctx.font='12px Sarabun,sans-serif';ctx.textAlign='left';
+  ctx.fillText('Ea',pad+gW*0.3+4,(rxY+tsY)/2);
+  // ΔH arrow
+  ctx.strokeStyle='rgba(255,149,0,0.6)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad+gW*0.8,rxY);ctx.lineTo(pad+gW*0.8,pxY);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ff9500';
+  ctx.fillText(dH>=0?'ΔH>0':'ΔH<0',pad+gW*0.8+4,(rxY+pxY)/2);
+  // Labels
+  ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='12px Sarabun,sans-serif';ctx.textAlign='center';
+  ctx.fillText('Reactants',pad+gW*0.12,rxY-8);
+  ctx.fillText('Products',pad+gW*0.9,pxY-8);
+  ctx.fillText('Transition\nState',pad+gW*0.5,tsY-18);
+  ctx.fillText('Reaction Progress →',pad+gW/2,H-8);
+  ctx.textAlign='left';
+}
+['ea-slider','dh-slider'].forEach(id=>document.getElementById(id).addEventListener('input',drawEnergy));
+
+/* ===== MAXWELL-BOLTZMANN ===== */
+function drawMaxwell(){
+  const T=+document.getElementById('mb-T').value;
+  document.getElementById('mb-T-out').textContent=T+' K';
+  const{ctx,W,H}=sc('maxwell-canvas',180);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=30,gW=W-pad-10,gH=H-pad-10;
+  ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=0.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+gH);ctx.stroke();ctx.setLineDash([]);
+  const Ea=gW*0.6;
+  // Ea line
+  ctx.strokeStyle='rgba(232,168,56,0.5)';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(pad+Ea,pad);ctx.lineTo(pad+Ea,pad+gH);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(232,168,56,0.7)';ctx.font='11px Sarabun,sans-serif';ctx.textAlign='center';
+  ctx.fillText('Ea',pad+Ea,pad+12);
+  // Distribution curves
+  function drawDist(Tt,col){
+    const sigma=Math.sqrt(Tt/300)*gW*0.12;
+    const peak=gW*0.25*Math.sqrt(300/Tt);
+    ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();
+    for(let x=2;x<gW;x++){
+      const v=x/gW*3;
+      const y=gH*0.85*v*v*Math.exp(-v*v*300/Tt)*1.6;
+      const py=pad+gH-Math.min(gH-4,y);
+      if(x===2)ctx.moveTo(pad+x,py);else ctx.lineTo(pad+x,py);
+    }
+    ctx.stroke();
+    // shade area > Ea
+    ctx.fillStyle=col.replace(')',',0.12)').replace('rgb','rgba');
+    ctx.beginPath();
+    let started=false;
+    for(let x=Ea;x<gW;x++){
+      const v=x/gW*3;
+      const y=gH*0.85*v*v*Math.exp(-v*v*300/Tt)*1.6;
+      const py=pad+gH-Math.min(gH-4,y);
+      if(!started){ctx.moveTo(pad+x,pad+gH);ctx.lineTo(pad+x,py);started=true;}
+      else ctx.lineTo(pad+x,py);
+    }
+    ctx.lineTo(pad+gW,pad+gH);ctx.closePath();ctx.fill();
+  }
+  drawDist(300,'rgba(88,166,255,0.8)');
+  drawDist(T,'rgba(248,81,73,0.8)');
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='11px JetBrains Mono,monospace';
+  ctx.fillText('Speed →',pad+gW-40,pad+gH+14);
+  ctx.save();ctx.translate(14,pad+gH/2);ctx.rotate(-Math.PI/2);ctx.fillText('N →',0,0);ctx.restore();
+  ctx.textAlign='left';
+}
+document.getElementById('mb-T').addEventListener('input',drawMaxwell);
+
+/* ===== EQUILIBRIUM RATE GRAPH ===== */
+function drawEquil(){
+  const{ctx,W,H}=sc('equil-canvas',200);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=30,gW=W-pad-10,gH=H-pad-10;
+  ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=0.5;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+gH);ctx.stroke();
+  const eqX=pad+gW*0.5;
+  ctx.beginPath();ctx.moveTo(eqX,pad);ctx.lineTo(eqX,pad+gH);ctx.stroke();ctx.setLineDash([]);
+  // forward rate (decreasing)
+  ctx.strokeStyle='#58a6ff';ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.moveTo(pad,pad+gH*0.1);
+  ctx.bezierCurveTo(pad+gW*0.3,pad+gH*0.1,eqX-20,pad+gH*0.45,eqX,pad+gH*0.45);
+  ctx.lineTo(pad+gW,pad+gH*0.45);ctx.stroke();
+  // reverse rate (increasing)
+  ctx.strokeStyle='#f85149';ctx.lineWidth=2.5;ctx.beginPath();
+  ctx.moveTo(pad,pad+gH*0.9);
+  ctx.bezierCurveTo(pad+gW*0.3,pad+gH*0.9,eqX-20,pad+gH*0.45,eqX,pad+gH*0.45);
+  ctx.lineTo(pad+gW,pad+gH*0.45);ctx.stroke();
+  // labels
+  ctx.fillStyle='#58a6ff';ctx.font='12px Sarabun,sans-serif';ctx.fillText('Rate forward',pad+8,pad+20);
+  ctx.fillStyle='#f85149';ctx.fillText('Rate reverse',pad+8,pad+gH-8);
+  ctx.fillStyle='rgba(210,168,255,0.7)';ctx.textAlign='center';ctx.fillText('Equilibrium',eqX,pad+10);
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.fillText('Time →',pad+gW/2,pad+gH+14);
+  ctx.textAlign='left';
+}
+
+/* ===== BOYLE GRAPH ===== */
+function drawBoyle(){
+  const{ctx,W,H}=sc('boyle-canvas',100);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=20;const gW=W-pad-6,gH=H-pad-6;
+  ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+gH);ctx.stroke();
+  ctx.strokeStyle='#d2a8ff';ctx.lineWidth=2;ctx.beginPath();
+  for(let x=4;x<=gW;x++){const V=x/gW*5;const P=4/V;const y=pad+gH-(P/5)*gH;if(P<=5)x===4?ctx.moveTo(pad+x,y):ctx.lineTo(pad+x,y);}
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('V→',pad+gW-14,pad+gH+12);ctx.fillText('P↑',2,pad+8);
+}
+/* ===== CHARLES GRAPH ===== */
+function drawCharles(){
+  const{ctx,W,H}=sc('charles-canvas',100);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=20,gW=W-pad-6,gH=H-pad-6;
+  ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+gH);ctx.stroke();
+  ctx.strokeStyle='#58a6ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+5);ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('T(K)→',pad+gW-34,pad+gH+12);ctx.fillText('V↑',2,pad+8);
+}
+/* ===== GAY-LUSSAC GRAPH ===== */
+function drawGayLu(){
+  const{ctx,W,H}=sc('gaylu-canvas',100);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const pad=20,gW=W-pad-6,gH=H-pad-6;
+  ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,pad);ctx.lineTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+gH);ctx.stroke();
+  ctx.strokeStyle='#3fb950';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,pad+gH);ctx.lineTo(pad+gW,pad+5);ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='10px JetBrains Mono,monospace';ctx.fillText('T(K)→',pad+gW-34,pad+gH+12);ctx.fillText('P↑',2,pad+8);
+}
+
+/* ===== CONCENTRATION SMALL ===== */
+function drawConc(){
+  const{ctx,W,H}=sc('conc-canvas',90);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const bars=[0.3,0.5,0.7,1.0];const bw=W/5,gap=W/5*0.3;
+  bars.forEach((h,i)=>{
+    const x=gap+i*(bw+gap),y=H-8-h*(H-16);
+    ctx.fillStyle='rgba(210,168,255,0.3)';ctx.strokeStyle='#d2a8ff';ctx.lineWidth=1.2;
+    ctx.fillRect(x,y,bw-gap,h*(H-16));ctx.strokeRect(x,y,bw-gap,h*(H-16));
+  });
+  ctx.fillStyle='rgba(210,168,255,0.5)';ctx.font='10px Sarabun,sans-serif';ctx.textAlign='center';
+  ctx.fillText('ความเข้มข้น → Rate สูงขึ้น',W/2,H-1);ctx.textAlign='left';
+}
+/* ===== SURFACE SMALL ===== */
+function drawSurface(){
+  const{ctx,W,H}=sc('surface-canvas',90);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const mid=H/2;
+  // big cube
+  ctx.fillStyle='rgba(63,185,224,0.2)';ctx.strokeStyle='#3fb9e0';ctx.lineWidth=1.5;
+  ctx.fillRect(W*0.1,mid-24,48,48);ctx.strokeRect(W*0.1,mid-24,48,48);
+  ctx.fillStyle='rgba(63,185,224,0.6)';ctx.font='10px Sarabun,sans-serif';ctx.textAlign='center';
+  ctx.fillText('พื้นที่ผิว',W*0.22,mid+34);ctx.fillText('น้อย',W*0.22,mid+44);
+  // small cubes
+  const s=22;const sx=W*0.55;
+  [[0,0],[s,0],[0,s],[s,s]].forEach(([dx,dy])=>{
+    ctx.fillStyle='rgba(63,185,224,0.2)';ctx.fillRect(sx+dx,mid-22+dy,s-2,s-2);ctx.strokeRect(sx+dx,mid-22+dy,s-2,s-2);
+  });
+  ctx.fillText('พื้นที่ผิว',W*0.72,mid+34);ctx.fillText('มาก',W*0.72,mid+44);
+  ctx.textAlign='left';
+}
+
+/* ===== IDEAL GAS ===== */
+function updateIdealGas(){
+  const T=+document.getElementById('ig-T').value;
+  const V=+document.getElementById('ig-V').value;
+  const n=+document.getElementById('ig-n').value;
+  document.getElementById('ig-T-out').textContent=T+' K';
+  document.getElementById('ig-V-out').textContent=V+' L';
+  document.getElementById('ig-n-out').textContent=n+' mol';
+  const R=8.314;
+  const P=n*R*T/(V*0.001);
+  const rho=(n*28)/(V);
+  document.getElementById('ig-P').textContent=(P/1000).toFixed(1);
+  document.getElementById('ig-rho').textContent=rho.toFixed(2);
+  drawIdealGasSim(T,V,n,P);
+}
+function drawIdealGasSim(T,V,P){
+  const{ctx,W,H}=sc('ideal-canvas',180);
+  ctx.fillStyle='#1c2230';ctx.fillRect(0,0,W,H);
+  const bx=W*0.05,by=H*0.05,bw=W*0.4,bh=H*0.85;
+  ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,bh);
+  const nPart=Math.min(35,Math.round(V*2+5));
+  if(!drawIdealGasSim.parts||drawIdealGasSim.lastN!==nPart){
+    drawIdealGasSim.parts=Array.from({length:nPart},()=>({x:bx+10+Math.random()*(bw-20),y:by+10+Math.random()*(bh-20),vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*2}));
+    drawIdealGasSim.lastN=nPart;
+  }
+  const spd=Math.sqrt(T/300);
+  drawIdealGasSim.parts.forEach(p=>{
+    const hot=T>400;ctx.fillStyle=hot?'rgba(248,81,73,0.8)':'rgba(88,166,255,0.8)';
+    ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fill();
+    p.x+=p.vx*spd;p.y+=p.vy*spd;
+    if(p.x<bx+6||p.x>bx+bw-6)p.vx*=-1;
+    if(p.y<by+6||p.y>by+bh-6)p.vy*=-1;
+  });
+  const px=W*0.52,pW=W*0.42;
+  ctx.fillStyle='rgba(255,255,255,0.06)';ctx.fillRect(px,by+20,pW,14);
+  const pFill=Math.min(pW,P/1000000*pW*3);
+  ctx.fillStyle=T>400?'#f85149':'#d2a8ff';ctx.fillRect(px,by+20,pFill,14);
+  ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='11px Sarabun,sans-serif';
+  ctx.fillText('P = '+(P/1000).toFixed(0)+' kPa',px,by+52);
+  ctx.fillText('T = '+T+' K',px,by+70);
+  ctx.fillText('V = '+V+' L',px,by+88);
+  ctx.fillText('n = '+document.getElementById('ig-n').value+' mol',px,by+106);
+  requestAnimationFrame(()=>updateIdealGas());
+}
+let igraf=false;
+['ig-T','ig-V','ig-n'].forEach(id=>document.getElementById(id).addEventListener('input',updateIdealGas));
+
+function initAll(){
+  drawRateGraph();drawEnergy();drawMaxwell();drawEquil();
+  drawBoyle();drawCharles();drawGayLu();drawConc();drawSurface();
+  updateIdealGas();
+}
+window.addEventListener('resize',()=>{
+  drawRateGraph();drawEnergy();drawMaxwell();drawEquil();
+  drawBoyle();drawCharles();drawGayLu();drawConc();drawSurface();
+});
+initAll();
+</script>
+</body>
+</html>
